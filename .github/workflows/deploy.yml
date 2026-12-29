@@ -22,7 +22,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./
-          server-dir: /var/www/vtptech.dev/
+          server-dir: public_html/
           exclude: |
             **/.git*
             **/.git*/**
