@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -13,22 +14,16 @@ jobs:
       - name: Check out the repo
         uses: actions/checkout@v4
 
-      - name: Set up SSH
-        run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H "${LITHIUM_HOST#*@}" >> ~/.ssh/known_hosts
-        env:
-          LITHIUM_HOST: ${{ secrets.LITHIUM_HOST }}
-
-      - name: Deploy with rsync
-        run: |
-          rsync -avz --delete \
-            --exclude ".git" \
-            --exclude ".github" \
-            -e "ssh -i ~/.ssh/id_ed25519" \
-            ./ "${LITHIUM_HOST}:${LITHIUM_PATH}"
-        env:
-          LITHIUM_HOST: ${{ secrets.LITHIUM_HOST }}
-          LITHIUM_PATH: ${{ secrets.LITHIUM_PATH }}
+      - name: Upload over FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./
+          server-dir: /var/www/vtptech.dev/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
