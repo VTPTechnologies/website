@@ -27,3 +27,4 @@ jobs:
             **/.git*
             **/.git*/**
             .github/**
+            books/cqrs-es-blood/README.md
