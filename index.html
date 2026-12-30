@@ -7,7 +7,7 @@
   <meta name="description" content="Event modeling workshops, CQRS and event sourcing training, CQRS and event sourcing platform hosting.">
   <meta name="color-scheme" content="dark light">
   <link rel="preload" href="fonts/archivo-black-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=19">
+  <link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
   <header class="site-header">
@@ -66,7 +66,19 @@
       <p class="built-with">Built in
         <svg class="blood-icon" viewBox="354 297.48 316 450.54" fill="currentColor" aria-hidden="true"><path d="M 494.75 307.36 A 20 20 0 0 1 529.25 307.36 L 648.24 510 A 158 158 0 1 1 375.76 510 Z"/></svg>
         Blood</p>
-      <a class="button primary" href="mailto:hello@vtptech.dev?subject=Platform%20early%20access">Access Platform Early</a>
+      <p class="early-access-message" id="early-access-thanks">Thank you! We'll email you when Platform is ready to try.</p>
+      <p class="early-access-message" id="early-access-error">Something went wrong. Please check your email address and try again, or write to <a href="mailto:hello@vtptech.dev?subject=Platform%20early%20access">hello@vtptech.dev</a>.</p>
+      <form class="early-access" action="/early-access/" method="post">
+        <h4>Request Early Access</h4>
+        <label for="early-access-email">Email</label>
+        <input id="early-access-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@company.com" required>
+        <div class="early-access-trap" aria-hidden="true">
+          <label for="early-access-website">Leave this empty</label>
+          <input id="early-access-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="button primary" type="submit">Access Platform Early</button>
+        <p class="early-access-note">We'll only email you about Platform, and you can unsubscribe anytime.</p>
+      </form>
     </section>
     <section id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Have a System to Model? Let's Talk.</h2>
