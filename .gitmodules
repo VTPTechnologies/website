@@ -1,0 +1,3 @@
+[submodule "books/cqrs-es-blood"]
+	path = books/cqrs-es-blood
+	url = git@github.com:VTPTechnologies/cqrs-es-blood.git
