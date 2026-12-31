@@ -31,3 +31,4 @@ jobs:
             **/.git*/**
             .github/**
             books/cqrs-es-blood/README.md
+            books/cqrs-es-blood/markdown/**
